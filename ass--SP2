@@ -1,0 +1,13 @@
+DELIMITER //
+
+CREATE PROCEDURE getStudentByRoll(IN rno INT)
+BEGIN
+    SELECT * FROM Student
+    WHERE roll_no = rno;
+END //
+
+DELIMITER ;
+
+--Call the procedure
+
+CALL getStudentByRoll(101);
