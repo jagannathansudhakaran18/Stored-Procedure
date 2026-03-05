@@ -1,16 +1,16 @@
+-- Create Student Table
 CREATE TABLE Student (
     roll_no INT PRIMARY KEY,
     name VARCHAR(50),
     marks INT
 );
 
-
+-- Insert Sample Data
 INSERT INTO Student VALUES
 (101,'Ravi',80),
 (102,'Anu',65),
 (103,'Kiran',90),
-(104,'Meena',75)
-
+(104,'Meena',75);
 
 DELIMITER //
 
@@ -19,8 +19,35 @@ BEGIN
     SELECT * FROM Student;
 END //
 
+CREATE PROCEDURE getStudentByRoll(IN rno INT)
+BEGIN
+    SELECT * FROM Student
+    WHERE roll_no = rno;
+END //
+
+CREATE PROCEDURE getStudentsAbove75()
+BEGIN
+    SELECT * FROM Student
+    WHERE marks > 75;
+END //
+
+CREATE PROCEDURE countStudents()
+BEGIN
+    SELECT COUNT(*) AS total_students
+    FROM Student;
+END //
+
+CREATE PROCEDURE avgMarks()
+BEGIN
+    SELECT AVG(marks) AS average_marks
+    FROM Student;
+END //
+
 DELIMITER ;
 
--- Call the procedure
-
+-- Test Calls
 CALL getAllStudents();
+CALL getStudentByRoll(101);
+CALL getStudentsAbove75();
+CALL countStudents();
+CALL avgMarks();
