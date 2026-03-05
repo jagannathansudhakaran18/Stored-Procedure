@@ -1,0 +1,26 @@
+CREATE TABLE Student (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(50),
+    marks INT
+);
+
+
+INSERT INTO Student VALUES
+(101,'Ravi',80),
+(102,'Anu',65),
+(103,'Kiran',90),
+(104,'Meena',75)
+
+
+DELIMITER //
+
+CREATE PROCEDURE getAllStudents()
+BEGIN
+    SELECT * FROM Student;
+END //
+
+DELIMITER ;
+
+-- Call the procedure
+
+CALL getAllStudents();
